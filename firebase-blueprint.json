@@ -1,0 +1,229 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated customer, partner, driver, or admin profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "role": { "type": "string", "enum": ["customer", "partner", "driver", "admin"] },
+        "partnerStatus": { "type": "string", "enum": ["none", "kyc_pending", "live"] },
+        "subscriptionTier": { "type": "string", "enum": ["none", "basic", "standard", "premium"] },
+        "preferredCurrency": { "type": "string", "enum": ["NGN", "USD", "SAR", "GBP", "EUR"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "PartnerProfile": {
+      "title": "PartnerProfile",
+      "description": "Partner KYC (NIN + selfie), subscription tier, Paystack verification reference, and live listing quota.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "businessName": { "type": "string", "maxLength": 140 },
+        "sellerType": { "type": "string", "enum": ["dealer", "individual", "fleet"] },
+        "city": { "type": "string", "maxLength": 60 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "ninLast4": { "type": "string", "maxLength": 8 },
+        "ninHash": { "type": "string", "maxLength": 128 },
+        "selfieDataUrl": { "type": "string", "maxLength": 250000 },
+        "kycStatus": { "type": "string", "enum": ["verified", "flagged"] },
+        "tier": { "type": "string", "enum": ["basic", "standard", "premium"] },
+        "maxListings": { "type": "number" },
+        "paystackReference": { "type": "string", "maxLength": 80 },
+        "paystackMode": { "type": "string", "enum": ["live", "test", "preview"] },
+        "amountPaidNgn": { "type": "number" },
+        "status": { "type": "string", "enum": ["live", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "businessName",
+        "sellerType",
+        "city",
+        "phone",
+        "ninLast4",
+        "ninHash",
+        "selfieDataUrl",
+        "kycStatus",
+        "tier",
+        "maxListings",
+        "paystackReference",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Vehicle": {
+      "title": "Vehicle",
+      "description": "Dealership inventory vehicle available for sale, swap, or hire. Partner submissions start as pending until admin approves.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 140 },
+        "make": { "type": "string", "maxLength": 60 },
+        "model": { "type": "string", "maxLength": 60 },
+        "year": { "type": "number" },
+        "condition": { "type": "string", "enum": ["Brand New", "Foreign Used", "Nigerian Used"] },
+        "serviceType": { "type": "string", "enum": ["sale", "hire", "both"] },
+        "priceNgn": { "type": "number" },
+        "dailyHireNgn": { "type": "number" },
+        "city": { "type": "string", "maxLength": 60 },
+        "mileageKm": { "type": "number" },
+        "transmission": { "type": "string", "maxLength": 40 },
+        "fuel": { "type": "string", "maxLength": 40 },
+        "color": { "type": "string", "maxLength": 50 },
+        "engine": { "type": "string", "maxLength": 80 },
+        "drivetrain": { "type": "string", "maxLength": 40 },
+        "seats": { "type": "number" },
+        "description": { "type": "string", "maxLength": 1600 },
+        "features": { "type": "array" },
+        "imageUrl": { "type": "string", "maxLength": 250000 },
+        "sellerName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["approved", "pending", "rejected", "sold"] },
+        "rejectionReason": { "type": "string", "maxLength": 300 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "make", "model", "year", "condition", "serviceType", "priceNgn", "city", "status", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Car hire, purchase reservation, professional driving, or executive ride booking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "kind": { "type": "string", "enum": ["purchase", "hire", "driver", "ride"] },
+        "reference": { "type": "string", "maxLength": 64 },
+        "itemTitle": { "type": "string", "maxLength": 160 },
+        "pickupLocation": { "type": "string", "maxLength": 160 },
+        "dropoffLocation": { "type": "string", "maxLength": 160 },
+        "startDate": { "type": "string", "maxLength": 40 },
+        "durationDays": { "type": "number" },
+        "amountNgn": { "type": "number" },
+        "currency": { "type": "string", "enum": ["NGN", "USD", "SAR", "GBP", "EUR"] },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "in_progress", "completed", "cancelled"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "kind", "reference", "itemTitle", "amountNgn", "currency", "status", "createdAt", "updatedAt"]
+    },
+    "SwapRequest": {
+      "title": "SwapRequest",
+      "description": "Customer vehicle sell or trade-in swap submission.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "mode": { "type": "string", "enum": ["swap", "sell"] },
+        "currentVehicle": { "type": "string", "maxLength": 160 },
+        "currentYear": { "type": "number" },
+        "mileageKm": { "type": "number" },
+        "condition": { "type": "string", "maxLength": 60 },
+        "targetVehicleTitle": { "type": "string", "maxLength": 160 },
+        "estimatedValueNgn": { "type": "number" },
+        "estimatedTopUpNgn": { "type": "number" },
+        "city": { "type": "string", "maxLength": 60 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["pending", "reviewed", "accepted", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "mode", "currentVehicle", "currentYear", "condition", "city", "status", "createdAt", "updatedAt"]
+    },
+    "Shipment": {
+      "title": "Shipment",
+      "description": "Private shipment record for Nigeria domestic and Nigeria-Saudi Arabia import/export logistics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "trackingCode": { "type": "string", "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "corridor": { "type": "string", "enum": ["NG_TO_SA", "SA_TO_NG", "DOMESTIC_NG"] },
+        "mode": { "type": "string", "enum": ["air", "sea_container", "sea_roro", "road_dispatch"] },
+        "cargoType": { "type": "string", "maxLength": 100 },
+        "origin": { "type": "string", "maxLength": 100 },
+        "destination": { "type": "string", "maxLength": 100 },
+        "weightKg": { "type": "number" },
+        "quotedNgn": { "type": "number" },
+        "status": { "type": "string", "enum": ["booked", "pickup_scheduled", "customs_clearance", "in_transit", "arrived_hub", "delivered"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "trackingCode", "corridor", "mode", "cargoType", "origin", "destination", "quotedNgn", "status", "createdAt", "updatedAt"]
+    },
+    "PublicTracking": {
+      "title": "PublicTracking",
+      "description": "Sanitized non-PII tracking snapshot for public waybill lookup.",
+      "type": "object",
+      "properties": {
+        "trackingCode": { "type": "string", "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "corridor": { "type": "string", "enum": ["NG_TO_SA", "SA_TO_NG", "DOMESTIC_NG"] },
+        "mode": { "type": "string", "enum": ["air", "sea_container", "sea_roro", "road_dispatch"] },
+        "origin": { "type": "string", "maxLength": 100 },
+        "destination": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "enum": ["booked", "pickup_scheduled", "customs_clearance", "in_transit", "arrived_hub", "delivered"] },
+        "etaLabel": { "type": "string", "maxLength": 80 },
+        "lastLocation": { "type": "string", "maxLength": 100 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trackingCode", "corridor", "mode", "origin", "destination", "status", "etaLabel", "lastLocation", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Threaded customer enquiry message to R.KENNY AUTOS concierge.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 100 },
+        "senderRole": { "type": "string", "enum": ["customer", "concierge"] },
+        "topic": { "type": "string", "maxLength": 100 },
+        "text": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "senderName", "senderRole", "topic", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private user profiles, role, and active subscription tier."
+    },
+    "/partners/{partnerId}": {
+      "schema": { "$ref": "#/entities/PartnerProfile" },
+      "description": "Partner KYC verification (NIN & selfie) and Paystack subscription records."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Admin role membership lookup docs."
+    },
+    "/vehicles/{vehicleId}": {
+      "schema": { "$ref": "#/entities/Vehicle" },
+      "description": "Approved dealership vehicles and pending partner vehicle submissions."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Owner-scoped bookings for purchase, car hire, driving services, and rides."
+    },
+    "/swapRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/SwapRequest" },
+      "description": "Owner-scoped vehicle swap and sell requests."
+    },
+    "/shipments/{shipmentId}": {
+      "schema": { "$ref": "#/entities/Shipment" },
+      "description": "Owner-scoped nationwide Nigeria and Saudi Arabia freight bookings."
+    },
+    "/trackingEvents/{trackingCode}": {
+      "schema": { "$ref": "#/entities/PublicTracking" },
+      "description": "Non-PII waybill status snapshots for tracking lookups."
+    },
+    "/users/{userId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Private enquiry chat messages scoped to the user."
+    }
+  }
+}

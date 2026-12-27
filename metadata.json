@@ -1,0 +1,6 @@
+{
+  "name": "R.KENNY AUTOS LTD",
+  "description": "Luxury automotive dealership (Buy, Sell & Swap, Car Hire, Professional Driving), executive rides, and nationwide Nigeria & Saudi Arabia import/export logistics platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
